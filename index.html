@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Nutritional Game</title>
+<style>
+body{font-family:Arial,sans-serif;background:#0f1724;color:#e6eef6;margin:0;padding:0}
+.wrap{display:grid;grid-template-columns:1fr 360px;gap:18px;padding:18px;height:100vh}
+canvas{background:linear-gradient(180deg,#072031,#023b2a);border-radius:8px;display:block;margin:auto;max-width:100%}
+.sidebar{background:#0b1220;border-radius:12px;padding:16px;overflow:auto}
+input,button{margin:4px 0;padding:8px;border-radius:8px;border:none}
+button{background:#0b5b4a;color:white;font-weight:600}
+.btn-ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);color:#94a3b8}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div>
+<h1>Nutritional Game</h1>
+<canvas id="game" width="900" height="540"></canvas>
+</div>
+<aside class="sidebar">
+<h2>Account</h2>
+<input id="username" type="text" placeholder="username"/>
+<input id="password" type="password" placeholder="password"/>
+<div style="display:flex;gap:8px">
+<button id="loginBtn">Login</button>
+<button id="signupBtn" class="btn-ghost">Sign up</button>
+</div>
+<div id="authMsg" style="font-size:12px;color:#94a3b8;margin-top:4px"></div>
+<h2>Leaderboard</h2>
+<div id="leaderboard">(not loaded)</div>
+<button id="refreshLeaderboard" class="btn-ghost">Refresh</button>
+<h2>Store</h2>
+<div id="storeList">(loading...)</div>
+<button id="refreshStore" class="btn-ghost">Refresh</button>
+</aside>
+</div>
+<script>
+// Simple placeholder game loop
+const canvas=document.getElementById('game'),ctx=canvas.getContext('2d');
+let player={x:canvas.width/2,y:canvas.height-60,w:70,h:30,speed:6},items=[],score=0,balance=50,running=false,startTime=null;
+function loop(){ctx.clearRect(0,0,canvas.width,canvas.height);ctx.fillStyle='#0ea5a4';ctx.fillRect(player.x,player.y,player.w,player.h);requestAnimationFrame(loop);} loop();
+// API placeholders
+document.getElementById('loginBtn').addEventListener('click',()=>alert('Login clicked')); 
+document.getElementById('signupBtn').addEventListener('click',()=>alert('Signup clicked'));
+</script>
+</body></html>
